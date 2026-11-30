@@ -236,6 +236,7 @@ describe("hub copy", () => {
     const rendered = renderToStaticMarkup(<DisclaimerPage />);
     assert.match(rendered, new RegExp(`Sports is as of ${shortMonthDate(latestVerifiedGameDate())}`));
     assert.match(rendered, new RegExp(`week of ${fintwitWeekLabel()}`));
+    assert.match(rendered, /GCBot is as of Nov 29, 2026/);
     assert.match(rendered, /Last updated November 30, 2026/);
     assert.match(rendered, /records page views, the page URL, the referrer, approximate geolocation/);
     assert.match(rendered, /It does not set cookies/);
@@ -317,9 +318,10 @@ describe("hub board cards", () => {
     assert.match(home, /gc-pct">48%</);
     assert.doesNotMatch(homePlain, /week of Nov 16, 2026/);
     assert.doesNotMatch(homePlain, /week of Sep 21, 2026/);
-    assert.match(homePlain, />15803</);
+    assert.match(homePlain, />21418</);
     assert.match(homePlain, /posts · 22 narratives · 2939 accounts/);
-    assert.doesNotMatch(homePlain, /15803 posts/);
+    assert.doesNotMatch(homePlain, /21418 posts/);
+    assert.doesNotMatch(homePlain, />15803</);
     assert.doesNotMatch(homePlain, /fixture posts|synthetic corpus/);
     assert.match(home, /gc-pct">72%</);
     assert.doesNotMatch(home, /gc-pct">78%/);
