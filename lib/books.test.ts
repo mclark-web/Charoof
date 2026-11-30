@@ -209,8 +209,8 @@ describe("sector books", () => {
     assert.match(analysts.liveLabel ?? "", /Analysts/);
     assert.equal(analysts.hero.kind, "count");
     if (analysts.hero.kind === "count") {
-      assert.equal(analysts.hero.value, "146");
-      assert.equal(analysts.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "analysts · 55 banks · 444 calls");
+      assert.equal(analysts.hero.value, "150");
+      assert.equal(analysts.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "analysts · 56 banks · 493 calls");
       assert.doesNotMatch(`${analysts.hero.card} ${analysts.hero.hint}`, /seeded|demo/i);
     }
     assert.doesNotMatch(visibleText(analysts), BANNED);
@@ -287,7 +287,7 @@ describe("sector books", () => {
       "2026-11-29",
     );
     assert.equal(latestVerifiedGameDate(), "2026-11-29");
-    assert.equal(analystsAsOf(), "2026-11-20");
+    assert.equal(analystsAsOf(), "2026-11-27");
     assert.equal(gcbotAsOf(), "2026-11-22");
     assert.equal(fintwitWeekLabel(), "Nov 30, 2026");
     assert.equal(disclaimerUpdatedDate(), "2026-11-30");
