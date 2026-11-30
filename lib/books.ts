@@ -108,17 +108,18 @@ const OUTCOMES = new Set<Outcome>(["win", "loss", "push", "void", "pending"]);
 
 /**
  * Analysts hub card. This object is the only place those three figures are set.
- * Set 2026-11-23 from the live board after bank_troof PR #30 (6bc87c41), which
- * closes through 20 Nov 2026: 146 analysts, 55 banks, 194 tickers, 444 calls.
- * https://analysts.gradedcalls.com shows 146 and 55 on the home counts. That
- * page does not print the call total; 444 is the ledger total from that merge.
+ * Set 2026-11-30 from bank_troof main 1a8f066 (PR #32), which closes through
+ * 27 Nov 2026. data/calls/calls.json holds 493 calls across 150 analysts,
+ * 56 banks, and 223 tickers. The live home prints 150, 56, and 223. It does
+ * not print the call total or a board-wide GC Scale percent, so this card
+ * stays a count.
  */
 const ANALYSTS_LIVE_BOARD = {
-  analysts: 146,
-  banks: 55,
-  calls: 444,
-  /** Ledger close. Checked 2026-11-23. */
-  asOf: "2026-11-20",
+  analysts: 150,
+  banks: 56,
+  calls: 493,
+  /** Ledger close. Checked 2026-11-30 against bank_troof main 1a8f066. */
+  asOf: "2026-11-27",
 } as const;
 
 /**
@@ -648,7 +649,7 @@ function analystsBook(sector: Sector): SectorBook {
       kind: "count",
       value: String(ANALYSTS_LIVE_BOARD.analysts),
       card: `analysts\u00a0· ${ANALYSTS_LIVE_BOARD.banks}\u00a0banks\u00a0· ${ANALYSTS_LIVE_BOARD.calls}\u00a0calls`,
-      hint: `${ANALYSTS_LIVE_BOARD.analysts} analysts, ${ANALYSTS_LIVE_BOARD.banks} banks, and ${ANALYSTS_LIVE_BOARD.calls} calls on the live ledger, checked 2026-11-23. Price grades stay on the live ledger, so this hub does not invent a hit rate.`,
+      hint: `${ANALYSTS_LIVE_BOARD.analysts} analysts, ${ANALYSTS_LIVE_BOARD.banks} banks, and ${ANALYSTS_LIVE_BOARD.calls} calls on the live ledger, through 27 Nov 2026. Price grades stay on the live ledger, so this hub does not invent a hit rate.`,
     },
     liveHref: ANALYSTS_URL,
     liveLabel: "Open the live Analysts ledger",

@@ -124,7 +124,8 @@ export default function DisclaimerPage() {
       <h2>Privacy</h2>
       <p>
         The application does not create accounts and does not ask for your name or payment details. It uses Vercel Web
-        Analytics, which is privacy-friendly and does not set cookies.
+        Analytics, which records page views, the page URL, the referrer, approximate geolocation, and the device,
+        operating system, and browser. It does not set cookies.
       </p>
       <p>
         Dismissing the notice on the Hub stores one flag in localStorage on your device, under the key
@@ -133,7 +134,7 @@ export default function DisclaimerPage() {
       </p>
       <p>
         The host, Vercel, may keep ordinary server logs, such as IP address, browser type, and the page requested, to
-        run and protect the site. Vercel Web Analytics records page views without cookies. If Speed Insights is turned
+        run and protect the site. Those logs are separate from Vercel Web Analytics. If Speed Insights is turned
         on in the host dashboard, that product may record performance data. GradedCalls does not sell personal
         information.
       </p>
