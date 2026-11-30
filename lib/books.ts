@@ -117,44 +117,71 @@ const ANALYSTS_LIVE_BOARD = {
   analysts: 146,
   banks: 55,
   calls: 444,
+  /** Ledger close. Checked 2026-11-23. */
+  asOf: "2026-11-20",
 } as const;
 
 /**
  * FinTwit hub card.
- * Checked 2026-11-23 against https://fintwit.gradedcalls.com, which is
- * fintwittruth main after PR #30. The home line is As of Nov 20, 2026 · 2 calls.
- * Week of Nov 16, 2026 is the latest graded week: TraderJonesy 13 and Adam
- * Mancini 9, board mean 11, shown as WEAK. Week of Nov 23 has closed and is
- * not graded yet, so it is not this line. The watchlist is 15 X accounts
- * (the 14-handle file plus Adam Mancini) plus two Substack writers.
+ * Checked 2026-11-30 against fintwittruth PR #32 head 76dbcf75
+ * (cursor/grade-nov-23-week-82e2), not yet on main. Week of Nov 23 is graded
+ * through the Friday early close. The home line is the open week of Nov 30:
+ * Monday noon only, Cheddar Flow 44 and TraderJonesy 52, mean 48, shown as
+ * 48% PROVISIONAL. Wednesday Dec 2 and Friday Dec 4 are not graded yet.
+ * The watchlist file has 14 X handles. Adam Mancini is the 15th X account.
+ * Two Substack writers stay on the watchlist.
  */
-const FINTWIT_WEEK_LABEL = "Nov 16, 2026";
+const FINTWIT_AS_OF = "2026-11-30";
+
+/** "Nov 30, 2026" from a YYYY-MM-DD date. */
+export function shortMonthDate(isoDate: string): string {
+  return formatNewYorkDate(isoDate).replace(/^([A-Za-z]{3})[a-z]+/, "$1");
+}
+
+const FINTWIT_WEEK_LABEL = shortMonthDate(FINTWIT_AS_OF);
 
 /** Week label printed on the FinTwit hub card. The disclaimer reads this, not a second copy. */
 export function fintwitWeekLabel(): string {
   return FINTWIT_WEEK_LABEL;
 }
 
-/** Latest game date on a verified sports card, YYYY-MM-DD. */
+export function analystsAsOf(): string {
+  return ANALYSTS_LIVE_BOARD.asOf;
+}
+
+export function fintwitAsOf(): string {
+  return FINTWIT_AS_OF;
+}
+
+export function gcbotAsOf(): string {
+  return GCBOT_AS_OF;
+}
+
+type DatedPick = { game_date?: string; result?: string; game_final?: boolean };
+
+/** Latest game date on a settled sports card. Pending cards stay out. */
 export function latestVerifiedGameDate(
-  picks: ReadonlyArray<{ game_date?: string }> = verifiedPicks as ReadonlyArray<{ game_date?: string }>,
+  picks: ReadonlyArray<DatedPick> = verifiedPicks as ReadonlyArray<DatedPick>,
 ): string {
   let latest = "";
   for (const pick of picks) {
+    if (pick.result === "pending" || pick.game_final === false) continue;
     const date = pick.game_date ?? "";
     if (date > latest) latest = date;
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(latest)) throw new Error("verified picks have no game date");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(latest)) throw new Error("verified picks have no settled game date");
   return latest;
 }
 
-/** "Nov 23, 2026" from a YYYY-MM-DD date. */
-export function shortMonthDate(isoDate: string): string {
-  return formatNewYorkDate(isoDate).replace(/^([A-Za-z]{3})[a-z]+/, "$1");
+/** Latest board snapshot date. The disclaimer revision line uses this. */
+export function disclaimerUpdatedDate(): string {
+  return [latestVerifiedGameDate(), analystsAsOf(), fintwitAsOf(), gcbotAsOf()].reduce((max, date) =>
+    date > max ? date : max,
+  );
 }
 const FINTWIT_MONDAY_NOON_CALLS = [
-  { name: "TraderJonesy", venue: "X", score: 13 },
-  { name: "Adam Mancini", venue: "X", score: 9 },
+  { name: "Cheddar Flow", venue: "X", score: 44 },
+  { name: "TraderJonesy", venue: "X", score: 52 },
 ] as ReadonlyArray<{ name: string; venue: string; score: number }>;
 const FINTWIT_CALLS_ON_THE_BOARD: number = 2;
 const FINTWIT_X_ACCOUNTS = 15;
@@ -214,10 +241,14 @@ const FINTWIT_LIVE_BOARD = {
  * and 2,939 accounts. Window Oct 4–Nov 22, 2026. The card prints those integers
  * without thousands separators, the same way the live board does.
  */
+/** Narrative window ends Nov 22, 2026. Checked 2026-11-23. */
+const GCBOT_AS_OF = "2026-11-22";
+
 const GCBOT_LIVE_BOARD = {
   posts: 15803,
   narratives: 22,
   accounts: 2939,
+  asOf: GCBOT_AS_OF,
 } as const;
 
 function asOutcome(value: string, id: string): Outcome {
