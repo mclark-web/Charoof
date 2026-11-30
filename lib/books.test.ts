@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   fintwitShownFill,
+  fintwitWeekLabel,
   fridayPickRows,
+  latestVerifiedGameDate,
+  shortMonthDate,
   fintwitCallRows,
   hubStats,
   publicCapperRows,
@@ -268,5 +271,14 @@ describe("sector books", () => {
     assert.equal(stats.gcbotPosts, 69);
     assert.equal(stats.gcbotNarratives, 12);
     assert.notEqual(stats.sportsCards, 12480);
+  });
+
+  it("reads the disclaimer snapshot from the ledger and the FinTwit card", () => {
+    const gameDate = latestVerifiedGameDate();
+    assert.match(gameDate, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(shortMonthDate(gameDate), /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
+    assert.equal(shortMonthDate("2026-11-30"), "Nov 30, 2026");
+    assert.equal(shortMonthDate("2026-10-20"), "Oct 20, 2026");
+    assert.equal(fintwitWeekLabel(), "Nov 16, 2026");
   });
 });

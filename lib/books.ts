@@ -129,6 +129,29 @@ const ANALYSTS_LIVE_BOARD = {
  * (the 14-handle file plus Adam Mancini) plus two Substack writers.
  */
 const FINTWIT_WEEK_LABEL = "Nov 16, 2026";
+
+/** Week label printed on the FinTwit hub card. The disclaimer reads this, not a second copy. */
+export function fintwitWeekLabel(): string {
+  return FINTWIT_WEEK_LABEL;
+}
+
+/** Latest game date on a verified sports card, YYYY-MM-DD. */
+export function latestVerifiedGameDate(
+  picks: ReadonlyArray<{ game_date?: string }> = verifiedPicks as ReadonlyArray<{ game_date?: string }>,
+): string {
+  let latest = "";
+  for (const pick of picks) {
+    const date = pick.game_date ?? "";
+    if (date > latest) latest = date;
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(latest)) throw new Error("verified picks have no game date");
+  return latest;
+}
+
+/** "Nov 23, 2026" from a YYYY-MM-DD date. */
+export function shortMonthDate(isoDate: string): string {
+  return formatNewYorkDate(isoDate).replace(/^([A-Za-z]{3})[a-z]+/, "$1");
+}
 const FINTWIT_MONDAY_NOON_CALLS = [
   { name: "TraderJonesy", venue: "X", score: 13 },
   { name: "Adam Mancini", venue: "X", score: 9 },

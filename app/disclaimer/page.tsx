@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { fintwitWeekLabel, latestVerifiedGameDate, shortMonthDate } from "@/lib/books";
 import { sitePath } from "@/lib/site-urls";
 import { shareMeta } from "@/lib/share-meta";
+
+const snapshotDate = shortMonthDate(latestVerifiedGameDate());
+const fintwitWeek = fintwitWeekLabel();
 
 const disclaimerUrl = sitePath("/disclaimer");
 
@@ -16,7 +20,7 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <section className="prose-panel panel">
-      <p className="legal-meta">Last updated October 22, 2026</p>
+      <p className="legal-meta">Last updated November 30, 2026</p>
       <h1>Disclaimer</h1>
       <p>This site is operated by the GradedCalls team.</p>
 
@@ -37,7 +41,7 @@ export default function DisclaimerPage() {
 
       <h2>Grades and scores</h2>
       <p className="[text-wrap:pretty]">
-        Hub card counts are a dated snapshot of each live board’s own ledger (as of Oct 20, 2026). Verified sports
+        Hub card counts are a dated snapshot of each live board’s own ledger (as of {snapshotDate}). Verified sports
         picks are public cards graded on recorded finals. The Analysts, FinTwit, and GCBot home cards show that
         snapshot, and the home cards link to the live ledgers. Demo rows are fiction, labeled Demo.
       </p>
@@ -49,8 +53,8 @@ export default function DisclaimerPage() {
       <p className="[text-wrap:pretty]">
         Sports does not use a paid odds API. A verified sports row is a public pick graded on an official result.
         Analyst calls are sourced from public analyst rating tables and news reports; GradedCalls is not affiliated with
-        any analyst or firm. The FinTwit home card shows that same Oct 20, 2026 snapshot of the week of Oct 19, 2026
-        graded calls, and links to the live ledger. It does not grade calls on this hub. GCBot posts are real public
+        any analyst or firm. The FinTwit home card shows that same {snapshotDate} snapshot of the week of {fintwitWeek} graded
+        calls, and links to the live ledger. It does not grade calls on this hub. GCBot posts are real public
         posts, and that home card shows the same snapshot. This surface does not call a paid social API.
       </p>
       <p>
