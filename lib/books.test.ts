@@ -249,9 +249,9 @@ describe("sector books", () => {
     assert.equal(bot.sections[0]?.rows[0]?.title, "AI capex supercycle");
     assert.equal(bot.hero.kind, "count");
     if (bot.hero.kind === "count") {
-      assert.equal(bot.hero.value, "15803");
+      assert.equal(bot.hero.value, "21418");
       assert.equal(bot.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "posts · 22 narratives · 2939 accounts");
-      assert.match(bot.hero.hint, /window Oct 4–Nov 22, 2026/);
+      assert.match(bot.hero.hint, /window Oct 4–Nov 29, 2026/);
       assert.doesNotMatch(`${bot.hero.card} ${bot.hero.hint}`, /fixture|synthetic|seeded|demo/i);
     }
     assert.equal(bot.liveLabel, "Open the live GCBot board");
@@ -288,7 +288,7 @@ describe("sector books", () => {
     );
     assert.equal(latestVerifiedGameDate(), "2026-11-29");
     assert.equal(analystsAsOf(), "2026-11-27");
-    assert.equal(gcbotAsOf(), "2026-11-22");
+    assert.equal(gcbotAsOf(), "2026-11-29");
     assert.equal(fintwitWeekLabel(), "Nov 30, 2026");
     assert.equal(disclaimerUpdatedDate(), "2026-11-30");
     assert.equal(shortMonthDate("2026-11-30"), "Nov 30, 2026");

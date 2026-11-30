@@ -236,17 +236,16 @@ const FINTWIT_LIVE_BOARD = {
 };
 
 /**
- * GCBot hub card, checked 2026-11-23 against https://bot.gradedcalls.com.
- * Source: mclark-web/charoofbot main after PR #18 (c35985e6), the narrative
- * board through 22 Nov 2026. The live totals are 15,803 posts, 22 narratives,
- * and 2,939 accounts. Window Oct 4–Nov 22, 2026. The card prints those integers
+ * GCBot hub card, checked 2026-11-30 against charoofbot main eaf70ae5 (PR #20).
+ * lib/real-rules.test.ts locks 21,418 posts, 22 narratives, and a window of
+ * Oct 4–Nov 29, 2026. Accounts stay 2,939. The card prints those integers
  * without thousands separators, the same way the live board does.
  */
-/** Narrative window ends Nov 22, 2026. Checked 2026-11-23. */
-const GCBOT_AS_OF = "2026-11-22";
+/** Narrative window ends Nov 29, 2026. Checked 2026-11-30 against charoofbot main eaf70ae5. */
+const GCBOT_AS_OF = "2026-11-29";
 
 const GCBOT_LIVE_BOARD = {
-  posts: 15803,
+  posts: 21418,
   narratives: 22,
   accounts: 2939,
   asOf: GCBOT_AS_OF,
@@ -729,7 +728,7 @@ function gcbotBook(sector: Sector): SectorBook {
       kind: "count",
       value: String(GCBOT_LIVE_BOARD.posts),
       card: `posts\u00a0· ${GCBOT_LIVE_BOARD.narratives}\u00a0narratives\u00a0· ${GCBOT_LIVE_BOARD.accounts}\u00a0accounts`,
-      hint: `${GCBOT_LIVE_BOARD.posts} real public posts across ${GCBOT_LIVE_BOARD.narratives} narratives and ${GCBOT_LIVE_BOARD.accounts} accounts on the live board, window Oct 4–Nov 22, 2026. Clone speech and amplifier scores stay on the live GCBot board. This hub does not invent those scores.`,
+      hint: `${GCBOT_LIVE_BOARD.posts} real public posts across ${GCBOT_LIVE_BOARD.narratives} narratives and ${GCBOT_LIVE_BOARD.accounts} accounts on the live board, window Oct 4–${shortMonthDate(GCBOT_LIVE_BOARD.asOf)}. Clone speech and amplifier scores stay on the live GCBot board. This hub does not invent those scores.`,
     },
     liveHref: BOT_URL,
     liveLabel: "Open the live GCBot board",
