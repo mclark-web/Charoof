@@ -3,7 +3,13 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   fintwitShownFill,
+  analystsAsOf,
+  disclaimerUpdatedDate,
+  fintwitWeekLabel,
   fridayPickRows,
+  gcbotAsOf,
+  latestVerifiedGameDate,
+  shortMonthDate,
   fintwitCallRows,
   hubStats,
   publicCapperRows,
@@ -220,14 +226,16 @@ describe("sector books", () => {
     assert.equal(displayFill(32.5), 33);
     assert.equal(gradeForFill(32.5).name, "WEAK");
     if (fintwit.hero.kind === "tube") {
-      assert.equal(fintwit.hero.fill, 11);
-      assert.equal(gradeForFill(fintwit.hero.fill).name, "WEAK");
+      assert.equal(fintwit.hero.fill, 48);
+      assert.equal(gradeForFill(fintwit.hero.fill).name, "PROVISIONAL");
       assert.equal(
         fintwit.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"),
-        "2 graded calls · week of Nov 16, 2026 · 17-account watchlist",
+        "2 graded calls · week of Nov 30, 2026 · 17-account watchlist",
       );
-      assert.match(fintwit.hero.hint, /Week of Nov 16, 2026/);
-      assert.match(fintwit.hero.hint, /shown as 11% WEAK/);
+      assert.match(fintwit.hero.hint, /Week of Nov 30, 2026/);
+      assert.match(fintwit.hero.hint, /Cheddar Flow on X scored 44/);
+      assert.match(fintwit.hero.hint, /TraderJonesy on X scored 52/);
+      assert.match(fintwit.hero.hint, /shown as 48% PROVISIONAL/);
       assert.match(fintwit.hero.hint, /15 X accounts plus two Substack writers/);
       assert.doesNotMatch(fintwit.hero.hint, /not graded yet/);
       assert.doesNotMatch(`${fintwit.hero.card} ${fintwit.hero.hint}`, /seeded|demo/i);
@@ -268,5 +276,22 @@ describe("sector books", () => {
     assert.equal(stats.gcbotPosts, 69);
     assert.equal(stats.gcbotNarratives, 12);
     assert.notEqual(stats.sportsCards, 12480);
+  });
+
+  it("reads the disclaimer snapshot from the ledger and the FinTwit card", () => {
+    assert.equal(
+      latestVerifiedGameDate([
+        { game_date: "2026-11-29", result: "win", game_final: true },
+        { game_date: "2026-11-30", result: "pending", game_final: false },
+      ]),
+      "2026-11-29",
+    );
+    assert.equal(latestVerifiedGameDate(), "2026-11-29");
+    assert.equal(analystsAsOf(), "2026-11-20");
+    assert.equal(gcbotAsOf(), "2026-11-22");
+    assert.equal(fintwitWeekLabel(), "Nov 30, 2026");
+    assert.equal(disclaimerUpdatedDate(), "2026-11-30");
+    assert.equal(shortMonthDate("2026-11-30"), "Nov 30, 2026");
+    assert.equal(shortMonthDate("2026-10-20"), "Oct 20, 2026");
   });
 });

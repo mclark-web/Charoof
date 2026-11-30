@@ -1,7 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  analystsAsOf,
+  disclaimerUpdatedDate,
+  fintwitWeekLabel,
+  gcbotAsOf,
+  latestVerifiedGameDate,
+  shortMonthDate,
+} from "@/lib/books";
+import { formatNewYorkDate } from "@/lib/recency";
 import { sitePath } from "@/lib/site-urls";
 import { shareMeta } from "@/lib/share-meta";
+
+const sportsAsOf = shortMonthDate(latestVerifiedGameDate());
+const analystsDate = shortMonthDate(analystsAsOf());
+const fintwitWeek = fintwitWeekLabel();
+const gcbotDate = shortMonthDate(gcbotAsOf());
+const updatedLabel = formatNewYorkDate(disclaimerUpdatedDate());
 
 const disclaimerUrl = sitePath("/disclaimer");
 
@@ -16,7 +31,7 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <section className="prose-panel panel">
-      <p className="legal-meta">Last updated October 22, 2026</p>
+      <p className="legal-meta">Last updated {updatedLabel}</p>
       <h1>Disclaimer</h1>
       <p>This site is operated by the GradedCalls team.</p>
 
@@ -37,9 +52,10 @@ export default function DisclaimerPage() {
 
       <h2>Grades and scores</h2>
       <p className="[text-wrap:pretty]">
-        Hub card counts are a dated snapshot of each live board’s own ledger (as of Oct 20, 2026). Verified sports
-        picks are public cards graded on recorded finals. The Analysts, FinTwit, and GCBot home cards show that
-        snapshot, and the home cards link to the live ledgers. Demo rows are fiction, labeled Demo.
+        Hub card counts are a dated snapshot of each live board’s own ledger. Sports is as of {sportsAsOf}. Analysts is
+        as of {analystsDate}. The FinTwit home card is the week of {fintwitWeek}. GCBot is as of {gcbotDate}. Verified
+        sports picks are public cards graded on recorded finals, and the home cards link to the live ledgers. Demo rows are
+        fiction, labeled Demo.
       </p>
       <p>
         GC Scale scores, analyst grades, FinTwit grades, sports call tracking, and GCBot narrative tracking are
@@ -49,9 +65,9 @@ export default function DisclaimerPage() {
       <p className="[text-wrap:pretty]">
         Sports does not use a paid odds API. A verified sports row is a public pick graded on an official result.
         Analyst calls are sourced from public analyst rating tables and news reports; GradedCalls is not affiliated with
-        any analyst or firm. The FinTwit home card shows that same Oct 20, 2026 snapshot of the week of Oct 19, 2026
-        graded calls, and links to the live ledger. It does not grade calls on this hub. GCBot posts are real public
-        posts, and that home card shows the same snapshot. This surface does not call a paid social API.
+        any analyst or firm. The FinTwit home card shows the week of {fintwitWeek} graded calls, and links to the live
+        ledger. It does not grade calls on this hub. GCBot posts are real public posts, and that home card is as of {gcbotDate}.
+        This surface does not call a paid social API.
       </p>
       <p>
         <Link className="hit-44" href={sitePath("/method")}>
@@ -107,8 +123,8 @@ export default function DisclaimerPage() {
 
       <h2>Privacy</h2>
       <p>
-        The application does not create accounts and does not ask for your name or payment details. Its source
-        code does not include an analytics package and does not set cookies.
+        The application does not create accounts and does not ask for your name or payment details. It uses Vercel Web
+        Analytics, which is privacy-friendly and does not set cookies.
       </p>
       <p>
         Dismissing the notice on the Hub stores one flag in localStorage on your device, under the key
@@ -117,8 +133,9 @@ export default function DisclaimerPage() {
       </p>
       <p>
         The host, Vercel, may keep ordinary server logs, such as IP address, browser type, and the page requested, to
-        run and protect the site. If Web Analytics or Speed Insights is turned on in the host dashboard, that product
-        may record page views. GradedCalls does not sell personal information.
+        run and protect the site. Vercel Web Analytics records page views without cookies. If Speed Insights is turned
+        on in the host dashboard, that product may record performance data. GradedCalls does not sell personal
+        information.
       </p>
 
       <h2>Governing law</h2>
