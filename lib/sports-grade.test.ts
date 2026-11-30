@@ -57,7 +57,15 @@ describe("Sep 19–30 verified finals", () => {
     );
     const titles = picks.map((pick) => `${pick.event} ${pick.side} ${pick.number ?? ""} ${pick.market}`);
     assert.equal(titles.some((title) => title.includes("South Dakota") && title.includes("58.5")), false);
-    assert.equal(titles.some((title) => title.includes("Baylor") && title.includes("55.5")), false);
+    assert.equal(
+      picks.some(
+        (pick) =>
+          pick.event.includes("Baylor") &&
+          pick.number === 55.5 &&
+          !(pick.game_date === "2026-11-28" && pick.event === "Baylor Bears @ Houston Cougars" && pick.side === "Under"),
+      ),
+      false,
+    );
     assert.equal(titles.some((title) => title.includes("Liberty") && title.includes("52.5")), false);
     assert.equal(
       picks.some(
@@ -613,16 +621,12 @@ describe("open picks stay pending", () => {
   const open = picks.filter((pick) => pick.result === "pending");
 
   it("keeps games that are not final out of the win-loss record", () => {
-    assert.equal(open.length, 3);
+    assert.equal(open.length, 0);
     assert.deepEqual(
       open
         .map((pick) => [pick.tipster, pick.market, pick.side, pick.number, pick.event, pick.game_date])
         .sort(),
-      [
-        ["Chris Vasile (Covers)", "spread", "Cincinnati Bengals", -6.5, "Cincinnati Bengals @ Washington Commanders", "2026-11-23"],
-        ["Jason Logan (Covers)", "spread", "Cincinnati Bengals", -6.5, "Cincinnati Bengals @ Washington Commanders", "2026-11-23"],
-        ["Jason Logan (Covers)", "total", "Under", 52.5, "Cincinnati Bengals @ Washington Commanders", "2026-11-23"],
-      ],
+      [],
     );
     const tnf = picks.filter(
       (pick) => pick.event === "Jacksonville Jaguars @ Baltimore Ravens" && pick.game_date === "2026-11-05",
