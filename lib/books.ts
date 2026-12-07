@@ -108,18 +108,18 @@ const OUTCOMES = new Set<Outcome>(["win", "loss", "push", "void", "pending"]);
 
 /**
  * Analysts hub card. This object is the only place those three figures are set.
- * Set 2026-11-30 from bank_troof main 1a8f066 (PR #32), which closes through
- * 27 Nov 2026. data/calls/calls.json holds 493 calls across 150 analysts,
- * 56 banks, and 223 tickers. The live home prints 150, 56, and 223. It does
+ * Set 2026-12-07 from bank_troof main faef8391 (PR #33), which closes through
+ * 4 Dec 2026. data/calls/calls.json holds 516 calls across 155 analysts,
+ * 58 banks, and 224 tickers. The live home prints 155, 58, and 224. It does
  * not print the call total or a board-wide GC Scale percent, so this card
  * stays a count.
  */
 const ANALYSTS_LIVE_BOARD = {
-  analysts: 150,
-  banks: 56,
-  calls: 493,
-  /** Ledger close. Checked 2026-11-30 against bank_troof main 1a8f066. */
-  asOf: "2026-11-27",
+  analysts: 155,
+  banks: 58,
+  calls: 516,
+  /** Ledger close. Checked 2026-12-07 against bank_troof main faef8391. */
+  asOf: "2026-12-04",
 } as const;
 
 /**
@@ -236,16 +236,16 @@ const FINTWIT_LIVE_BOARD = {
 };
 
 /**
- * GCBot hub card, checked 2026-11-30 against charoofbot main eaf70ae5 (PR #20).
- * lib/real-rules.test.ts locks 21,418 posts, 22 narratives, and a window of
- * Oct 4–Nov 29, 2026. Accounts stay 2,939. The card prints those integers
+ * GCBot hub card, checked 2026-12-07 against charoofbot main 68c101c4 (PR #21).
+ * lib/real-rules.test.ts locks 27,469 posts, 22 narratives, and a window of
+ * Oct 4–Dec 6, 2026. Accounts stay 2,939. The card prints those integers
  * without thousands separators, the same way the live board does.
  */
-/** Narrative window ends Nov 29, 2026. Checked 2026-11-30 against charoofbot main eaf70ae5. */
-const GCBOT_AS_OF = "2026-11-29";
+/** Narrative window ends Dec 6, 2026. Checked 2026-12-07 against charoofbot main 68c101c4. */
+const GCBOT_AS_OF = "2026-12-06";
 
 const GCBOT_LIVE_BOARD = {
-  posts: 21418,
+  posts: 27469,
   narratives: 22,
   accounts: 2939,
   asOf: GCBOT_AS_OF,
@@ -648,7 +648,7 @@ function analystsBook(sector: Sector): SectorBook {
       kind: "count",
       value: String(ANALYSTS_LIVE_BOARD.analysts),
       card: `analysts\u00a0· ${ANALYSTS_LIVE_BOARD.banks}\u00a0banks\u00a0· ${ANALYSTS_LIVE_BOARD.calls}\u00a0calls`,
-      hint: `${ANALYSTS_LIVE_BOARD.analysts} analysts, ${ANALYSTS_LIVE_BOARD.banks} banks, and ${ANALYSTS_LIVE_BOARD.calls} calls on the live ledger, through 27 Nov 2026. Price grades stay on the live ledger, so this hub does not invent a hit rate.`,
+      hint: `${ANALYSTS_LIVE_BOARD.analysts} analysts, ${ANALYSTS_LIVE_BOARD.banks} banks, and ${ANALYSTS_LIVE_BOARD.calls} calls on the live ledger, through 4 Dec 2026. Price grades stay on the live ledger, so this hub does not invent a hit rate.`,
     },
     liveHref: ANALYSTS_URL,
     liveLabel: "Open the live Analysts ledger",
