@@ -28,13 +28,13 @@ describe("sports row chrome", () => {
             {
               id: "open",
               label: "Open picks",
-              note: "The pill says Pending.",
+              note: "The pill says Not graded yet.",
               rows: [
                 {
                   id: "open-1",
                   lane: "Verified",
                   title: "Atlanta Falcons +2.5",
-                  detail: "NFL · Atlanta Falcons @ Tampa Bay Buccaneers · game October 5, 2026 · Not final",
+                  detail: "NFL · Atlanta Falcons @ Tampa Bay Buccaneers · game October 5, 2026 · Not graded yet",
                   fill: null,
                   sample: "Open",
                   result: "PENDING",
@@ -64,7 +64,7 @@ describe("sports row chrome", () => {
       />,
     );
     assert.match(html, /<span class="game-date">game October 5, 2026<\/span>/);
-    assert.match(html, /result-pill pending">Pending</);
+    assert.match(html, /result-pill pending">Not graded yet</);
     assert.match(html, /result-pill push">Push</);
     assert.match(html, /result-pill void">Void</);
     const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
@@ -87,7 +87,7 @@ describe("hub copy", () => {
     assert.doesNotMatch(layout, /chad|chud|charoof/i);
     assert.doesNotMatch(page, /chad|chud|charoof/i);
     assert.match(layout, /default: "GradedCalls"/);
-    assert.match(readme, /WIN, LOSS, PUSH, VOID, or Pending/);
+    assert.match(readme, /WIN, LOSS, PUSH, VOID, or Not graded yet/);
     assert.match(brand, /Name: GradedCalls/);
     assert.doesNotMatch(readme, /charoof|chad|chud/i);
     assert.match(errorPage, /<title>This board failed to load · GradedCalls<\/title>/);
@@ -129,6 +129,8 @@ describe("hub copy", () => {
     assert.match(method, /EXIT LIQUIDITY/);
     assert.match(method, /with empty glass/);
     assert.match(method, /An ungraded result reads Not graded yet\./);
+    assert.match(method, /WIN, LOSS, PUSH, VOID, or Not graded yet\./);
+    assert.doesNotMatch(method, /or Pending/);
     assert.match(method, /Scores are rounded only for display; 69\.5% stays PROVISIONAL\./);
     assert.match(method, /A sample of 10 or more graded picks uses the same cutoffs\./);
     assert.match(method, /id="sports-score"/);
@@ -357,7 +359,10 @@ describe("hub sports ledger", () => {
     assert.match(html, /<details class="pack-details">[\s\S]*Show the middle/);
     assert.match(html, /<summary>How this is graded<\/summary>/);
     assert.match(html, /<summary>Still building a record<\/summary>/);
-    assert.match(html, /WIN, LOSS, PUSH, VOID, or Pending/);
+    assert.match(html, /WIN, LOSS, PUSH, VOID, or Not graded yet/);
+    assert.match(html, /result-pill pending">Not graded yet</);
+    assert.doesNotMatch(html, /result-pill pending">Pending</);
+    assert.doesNotMatch(html, /Not final/);
     assert.match(html, /Show \d+ more/);
     const capperRows = book.sections.find((section) => section.id === "public-cappers")?.rows ?? [];
     assert.ok(capperRows.length > 8);

@@ -183,8 +183,11 @@ describe("sector books", () => {
       css,
       /\.board-table tbody tr \{\s*content-visibility: auto;\s*contain-intrinsic-size: auto 88px;\s*\}\s*\.game-date \{ white-space: nowrap; \}\s*@media \(max-width: 800px\) \{\s*\.board-table tbody tr \{\s*content-visibility: visible;\s*contain-intrinsic-size: auto 300px;\s*\}\s*\}/,
     );
-    assert.match(book.hero.hint, /WIN, LOSS, PUSH, VOID, or Pending/);
-    assert.match(book.sections[0]?.note ?? "", /Pending is a status, not a grade; open picks stay out of the win rate\./);
+    assert.match(book.hero.hint, /WIN, LOSS, PUSH, VOID, or Not graded yet/);
+    assert.match(book.hero.hint, /Voids and picks that are not graded yet stay out of the rate/);
+    assert.doesNotMatch(book.hero.hint, /pending/i);
+    assert.match(book.sections[0]?.note ?? "", /Not graded yet is a status, not a grade; open picks stay out of the win rate\./);
+    assert.doesNotMatch(book.sections[0]?.note ?? "", /not final|pending/i);
     assert.equal(book.sections.at(-1)?.note, "Demo rows are fiction, labeled Demo.");
     assert.ok(book.sector.trust.includes("Demo rows are fiction, labeled Demo."));
     const verified = book.sections.find((section) => section.id === "verified-cards");
