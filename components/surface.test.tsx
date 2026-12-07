@@ -237,7 +237,7 @@ describe("hub copy", () => {
     assert.match(rendered, new RegExp(`Sports is as of ${shortMonthDate(latestVerifiedGameDate())}`));
     assert.match(rendered, new RegExp(`week of ${fintwitWeekLabel()}`));
     assert.match(rendered, /GCBot is as of Nov 29, 2026/);
-    assert.match(rendered, /Last updated November 30, 2026/);
+    assert.match(rendered, /Last updated December 6, 2026/);
     assert.match(rendered, /records page views, the page URL, the referrer, approximate geolocation/);
     assert.match(rendered, /It does not set cookies/);
     assert.doesNotMatch(rendered, /Oct 20, 2026|Oct 19, 2026|week of Nov 16/);
@@ -267,7 +267,7 @@ describe("hub copy", () => {
     assert.match(html, /A dedicated dispute channel is coming/);
     assert.match(html, /Each call links to its original source so you can verify it/);
     assert.doesNotMatch(html, /href="\/contact"/);
-    assert.match(html, /Last updated November 30, 2026/);
+    assert.match(html, /Last updated December 6, 2026/);
     assert.match(html, /Vercel Web Analytics/);
     assert.doesNotMatch(html, /does not include an analytics package/);
     assert.match(html, /the GradedCalls team/);
@@ -295,9 +295,9 @@ describe("hub board cards", () => {
     const sportsHref = `href="${SPORTS_URL}"`;
     const sportsLink = home.slice(home.indexOf(sportsHref), home.indexOf(sportsHref) + 1500);
     assert.match(sportsLink, /<h2>Sports<\/h2>/);
-    assert.match(sportsLink, /737–663–1 · 2 void · 0 pending/);
+    assert.match(sportsLink, /865–791–1 · 2 void · 18 pending/);
     assert.doesNotMatch(home, /Public cappers|Total record|>Open picks</);
-    const record = sports.indexOf("1403 public picks · 737–663–1 · 2 void · 0 pending");
+    const record = sports.indexOf("1677 public picks · 865–791–1 · 2 void · 18 pending");
     const cappers = sports.indexOf(">Best<");
     const open = sports.indexOf("Open picks");
     assert.ok(record > -1 && record < cappers && cappers < open);
@@ -338,7 +338,7 @@ describe("hub sports ledger", () => {
   it("puts the total record and capper cards above the pick rows", () => {
     const book = sectorBook("sports");
     const html = renderToStaticMarkup(<SectorBoard book={book} />);
-    const record = html.indexOf("1403 public picks · 737–663–1 · 2 void · 0 pending");
+    const record = html.indexOf("1677 public picks · 865–791–1 · 2 void · 18 pending");
     const best = html.indexOf(">Best<");
     const worst = html.indexOf(">Worst<");
     const middle = html.indexOf("Show the middle");
@@ -383,8 +383,8 @@ describe("hub sports ledger", () => {
     assert.doesNotMatch(html, new RegExp(`Jon Metler[\\s\\S]*?gc-pct">${Math.round(jon.fill)}%</`));
     assert.doesNotMatch(html, new RegExp(`Joe Osborne[\\s\\S]*?gc-pct">${Math.round(joe.fill)}%</`));
     const hero = html.slice(html.indexOf('class="gc-scale is-hero'), html.indexOf(">Best<"));
-    assert.match(hero, /gc-pct">53%</);
-    assert.doesNotMatch(hero, /gc-pct">53\.0%</);
+    assert.match(hero, /gc-pct">52%</);
+    assert.doesNotMatch(hero, /gc-pct">52\.0%</);
   });
 });
 

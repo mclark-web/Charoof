@@ -621,12 +621,31 @@ describe("open picks stay pending", () => {
   const open = picks.filter((pick) => pick.result === "pending");
 
   it("keeps games that are not final out of the win-loss record", () => {
-    assert.equal(open.length, 0);
+    assert.equal(open.length, 18);
     assert.deepEqual(
       open
         .map((pick) => [pick.tipster, pick.market, pick.side, pick.number, pick.event, pick.game_date])
         .sort(),
-      [],
+      [
+        ["Chris Vasile (Covers)", "spread", "Dallas Cowboys", 6.5, "Dallas Cowboys @ Seattle Seahawks", "2026-12-07"],
+        ["Dustin Saracini (Covers)", "moneyline", "Colorado Avalanche", null, "Colorado Avalanche @ New York Islanders", "2026-12-07"],
+        ["Dustin Saracini (Covers)", "moneyline", "New Jersey Devils", null, "New Jersey Devils @ New York Rangers", "2026-12-07"],
+        ["Dustin Saracini (Covers)", "moneyline", "Tampa Bay Lightning", null, "Columbus Blue Jackets @ Tampa Bay Lightning", "2026-12-07"],
+        ["Dustin Saracini (Covers)", "moneyline", "Washington Capitals", null, "Washington Capitals @ Vancouver Canucks", "2026-12-07"],
+        ["Jason Logan (Covers)", "spread", "Dallas Cowboys", 6.5, "Dallas Cowboys @ Seattle Seahawks", "2026-12-07"],
+        ["Jason Logan (Covers)", "total", "Over", 51.5, "Dallas Cowboys @ Seattle Seahawks", "2026-12-07"],
+        ["Jon Metler (Covers)", "moneyline", "Brooklyn Nets", null, "Brooklyn Nets @ Chicago Bulls", "2026-12-07"],
+        ["Jon Metler (Covers)", "moneyline", "Indiana Pacers", null, "Miami Heat @ Indiana Pacers", "2026-12-07"],
+        ["Jon Metler (Covers)", "moneyline", "New Orleans Pelicans", null, "Golden State Warriors @ New Orleans Pelicans", "2026-12-07"],
+        ["Jon Metler (Covers)", "moneyline", "Toronto Raptors", null, "Charlotte Hornets @ Toronto Raptors", "2026-12-07"],
+        ["Josh Inglis (Covers)", "total", "Under", 51.5, "Dallas Cowboys @ Seattle Seahawks", "2026-12-07"],
+        ["Luc LeBlanc (Covers)", "spread", "Colorado Avalanche", -1.5, "Colorado Avalanche @ New York Islanders", "2026-12-07"],
+        ["Quinn Allen (Covers)", "spread", "Brooklyn Nets", 3.5, "Brooklyn Nets @ Chicago Bulls", "2026-12-07"],
+        ["Quinn Allen (Covers)", "spread", "Indiana Pacers", 1.5, "Miami Heat @ Indiana Pacers", "2026-12-07"],
+        ["Quinn Allen (Covers)", "spread", "New Orleans Pelicans", 3.5, "Golden State Warriors @ New Orleans Pelicans", "2026-12-07"],
+        ["Quinn Allen (Covers)", "spread", "Toronto Raptors", -6.5, "Charlotte Hornets @ Toronto Raptors", "2026-12-07"],
+        ["Trevor Knapp (Covers)", "moneyline", "Seattle Seahawks", null, "Dallas Cowboys @ Seattle Seahawks", "2026-12-07"],
+      ],
     );
     const tnf = picks.filter(
       (pick) => pick.event === "Jacksonville Jaguars @ Baltimore Ravens" && pick.game_date === "2026-11-05",

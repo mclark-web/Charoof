@@ -27,7 +27,7 @@ import {
  * Public record for this ledger: timed verified rows plus the frozen Friday archive.
  * A later data change updates this line in the same commit.
  */
-const PUBLIC_RECORD_LINE = "1403 public picks \u00b7 737\u2013663\u20131 \u00b7 2 void \u00b7 0 pending";
+const PUBLIC_RECORD_LINE = "1677 public picks \u00b7 865\u2013791\u20131 \u00b7 2 void \u00b7 18 pending";
 
 const OUTCOMES: Outcome[] = ["win", "loss", "push", "void", "pending"];
 
