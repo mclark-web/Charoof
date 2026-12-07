@@ -209,8 +209,8 @@ describe("sector books", () => {
     assert.match(analysts.liveLabel ?? "", /Analysts/);
     assert.equal(analysts.hero.kind, "count");
     if (analysts.hero.kind === "count") {
-      assert.equal(analysts.hero.value, "150");
-      assert.equal(analysts.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "analysts · 56 banks · 493 calls");
+      assert.equal(analysts.hero.value, "155");
+      assert.equal(analysts.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "analysts · 58 banks · 516 calls");
       assert.doesNotMatch(`${analysts.hero.card} ${analysts.hero.hint}`, /seeded|demo/i);
     }
     assert.doesNotMatch(visibleText(analysts), BANNED);
@@ -249,9 +249,9 @@ describe("sector books", () => {
     assert.equal(bot.sections[0]?.rows[0]?.title, "AI capex supercycle");
     assert.equal(bot.hero.kind, "count");
     if (bot.hero.kind === "count") {
-      assert.equal(bot.hero.value, "21418");
+      assert.equal(bot.hero.value, "27469");
       assert.equal(bot.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "posts · 22 narratives · 2939 accounts");
-      assert.match(bot.hero.hint, /window Oct 4–Nov 29, 2026/);
+      assert.match(bot.hero.hint, /window Oct 4–Dec 6, 2026/);
       assert.doesNotMatch(`${bot.hero.card} ${bot.hero.hint}`, /fixture|synthetic|seeded|demo/i);
     }
     assert.equal(bot.liveLabel, "Open the live GCBot board");
@@ -287,8 +287,8 @@ describe("sector books", () => {
       "2026-11-29",
     );
     assert.equal(latestVerifiedGameDate(), "2026-12-06");
-    assert.equal(analystsAsOf(), "2026-11-27");
-    assert.equal(gcbotAsOf(), "2026-11-29");
+    assert.equal(analystsAsOf(), "2026-12-04");
+    assert.equal(gcbotAsOf(), "2026-12-06");
     assert.equal(fintwitWeekLabel(), "Nov 30, 2026");
     assert.equal(disclaimerUpdatedDate(), "2026-12-06");
     assert.equal(shortMonthDate("2026-11-30"), "Nov 30, 2026");
