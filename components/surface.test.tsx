@@ -131,6 +131,7 @@ describe("hub copy", () => {
     assert.match(method, /An ungraded result reads Not graded yet\./);
     assert.match(method, /WIN, LOSS, PUSH, VOID, or Not graded yet\./);
     assert.doesNotMatch(method, /or Pending/);
+    assert.doesNotMatch(method, /pending/i);
     assert.match(method, /Scores are rounded only for display; 69\.5% stays PROVISIONAL\./);
     assert.match(method, /A sample of 10 or more graded picks uses the same cutoffs\./);
     assert.match(method, /id="sports-score"/);
@@ -266,6 +267,7 @@ describe("hub copy", () => {
     const html = renderToStaticMarkup(<DisclaimerPage />);
     const contact = readFileSync(new URL("../app/contact/page.tsx", import.meta.url), "utf8").replace(/\s+/g, " ");
     assert.doesNotMatch(html, PLACEHOLDER);
+    assert.doesNotMatch(visibleText(html), /pending/i);
     assert.match(html, /A dedicated dispute channel is coming/);
     assert.match(html, /Each call links to its original source so you can verify it/);
     assert.doesNotMatch(html, /href="\/contact"/);
@@ -285,6 +287,10 @@ function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function visibleText(markup: string) {
+  return markup.replace(/<[^>]*>/g, " ");
+}
+
 describe("hub board cards", () => {
   it("links four boards from the hub and keeps the ledger on /sports", () => {
     const home = renderToStaticMarkup(<HubPage />);
@@ -297,9 +303,9 @@ describe("hub board cards", () => {
     const sportsHref = `href="${SPORTS_URL}"`;
     const sportsLink = home.slice(home.indexOf(sportsHref), home.indexOf(sportsHref) + 1500);
     assert.match(sportsLink, /<h2>Sports<\/h2>/);
-    assert.match(sportsLink, /874–809–1 · 2 void · 18 pending/);
+    assert.match(sportsLink, /874–809–1 · 2 void · 18 not graded yet/);
     assert.doesNotMatch(home, /Public cappers|Total record|>Open picks</);
-    const record = sports.indexOf("1704 public picks · 874–809–1 · 2 void · 18 pending");
+    const record = sports.indexOf("1704 public picks · 874–809–1 · 2 void · 18 not graded yet");
     const cappers = sports.indexOf(">Best<");
     const open = sports.indexOf("Open picks");
     assert.ok(record > -1 && record < cappers && cappers < open);
@@ -332,6 +338,8 @@ describe("hub board cards", () => {
     assert.doesNotMatch(home, /gc-pct">9%</);
     assert.match(home, /gc-grade-tag strong">STRONG/);
     assert.match(home, /gc-grade-tag weak">WEAK/);
+    assert.doesNotMatch(visibleText(home), /pending/i);
+    assert.doesNotMatch(visibleText(sports), /pending/i);
     assert.doesNotMatch(home, /seeded posts|seeded book|54%/);
   });
 });
@@ -340,7 +348,7 @@ describe("hub sports ledger", () => {
   it("puts the total record and capper cards above the pick rows", () => {
     const book = sectorBook("sports");
     const html = renderToStaticMarkup(<SectorBoard book={book} />);
-    const record = html.indexOf("1704 public picks · 874–809–1 · 2 void · 18 pending");
+    const record = html.indexOf("1704 public picks · 874–809–1 · 2 void · 18 not graded yet");
     const best = html.indexOf(">Best<");
     const worst = html.indexOf(">Worst<");
     const middle = html.indexOf("Show the middle");

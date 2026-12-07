@@ -302,10 +302,10 @@ function tally(outcomes: Outcome[]) {
   return counts;
 }
 
-/** Headline parts a reader can add: wins, losses, pushes, voids, and pending. */
+/** Headline parts a reader can add: wins, losses, pushes, voids, and not graded yet. */
 export function publicLedgerLine(counts: ReturnType<typeof tally>): string {
   const total = counts.win + counts.loss + counts.push + counts.void + counts.pending;
-  return `${total} public picks · ${recordLabel(counts.win, counts.loss, counts.push)} · ${counts.void} void · ${counts.pending} pending`;
+  return `${total} public picks · ${recordLabel(counts.win, counts.loss, counts.push)} · ${counts.void} void · ${counts.pending} not graded yet`;
 }
 
 function gameDateKey(pick: VerifiedPick): string {
