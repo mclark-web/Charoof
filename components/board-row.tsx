@@ -8,7 +8,7 @@ const RESULT_TEXT: Record<ResultPill, string> = {
   LOSS: "✗ LOSS",
   PUSH: "Push",
   VOID: "Void",
-  PENDING: "Pending",
+  PENDING: "Not graded yet",
 };
 
 const GAME_DATE = /game [A-Z][a-z]+ \d{1,2}, \d{4}/;

@@ -697,7 +697,8 @@ describe("open picks stay pending", () => {
     for (const row of rows) {
       assert.equal(row.sample, "Open");
       assert.equal(row.fill, null);
-      assert.match(row.detail, /Not final/);
+      assert.match(row.detail, /Not graded yet/);
+      assert.doesNotMatch(row.detail, /Not final/);
       assert.doesNotMatch(row.detail, /Final /);
       assert.notEqual(row.result, "LOSS");
     }

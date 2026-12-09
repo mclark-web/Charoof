@@ -302,10 +302,10 @@ function tally(outcomes: Outcome[]) {
   return counts;
 }
 
-/** Headline parts a reader can add: wins, losses, pushes, voids, and pending. */
+/** Headline parts a reader can add: wins, losses, pushes, voids, and not graded yet. */
 export function publicLedgerLine(counts: ReturnType<typeof tally>): string {
   const total = counts.win + counts.loss + counts.push + counts.void + counts.pending;
-  return `${total} public picks · ${recordLabel(counts.win, counts.loss, counts.push)} · ${counts.void} void · ${counts.pending} pending`;
+  return `${total} public picks · ${recordLabel(counts.win, counts.loss, counts.push)} · ${counts.void} void · ${counts.pending} not graded yet`;
 }
 
 function gameDateKey(pick: VerifiedPick): string {
@@ -344,7 +344,7 @@ const UNCONFIRMED_SOURCE_NOTE =
 function verifiedBoardRow(pick: VerifiedPick, index: number, unconfirmed: boolean): BoardRow {
   const outcome = asOutcome(pick.result, pick.event);
   const price = pick.price ? ` · price ${pick.price}` : ` · unit price ${boardPrice(pick.price)}`;
-  const score = pick.game_final ? `Final ${pick.final_score}` : "Not final";
+  const score = pick.game_final ? `Final ${pick.final_score}` : "Not graded yet";
   const game = pick.game_date ? `game ${formatNewYorkDate(pick.game_date)} · ` : "";
   const row = outcomeRow({
     id: unconfirmed ? `unconfirmed-${index}` : `verified-${index}`,
@@ -373,7 +373,7 @@ export function verifiedPickRows(): BoardRow[] {
   return timedPickRows(false);
 }
 
-/** Games that are not final. The pill is Pending, which is a status, not a grade. */
+/** Games that are not final. The pill reads Not graded yet, which is a status, not a grade. */
 export function openPickRows(): BoardRow[] {
   return timedPickRows(true);
 }
@@ -601,7 +601,7 @@ function sportsBook(sector: Sector): SectorBook {
       kind: "tube",
       fill,
       card: publicLedgerLine(counts),
-      hint: `Decisive win rate on the timed public book, including the Fri Sep 18 archive. Voids and pending stay out of the rate. ${unconfirmed.length} cards with no publish time stay out of this record. Pushes stay out of the rate. A single pick shows WIN, LOSS, PUSH, VOID, or Pending. Capper cards use the recency blend.`,
+      hint: `Decisive win rate on the timed public book, including the Fri Sep 18 archive. Voids and picks that are not graded yet stay out of the rate. ${unconfirmed.length} cards with no publish time stay out of this record. Pushes stay out of the rate. A single pick shows WIN, LOSS, PUSH, VOID, or Not graded yet. Capper cards use the recency blend.`,
     },
     liveHref: null,
     liveLabel: null,
@@ -609,7 +609,7 @@ function sportsBook(sector: Sector): SectorBook {
       {
         id: "open-picks",
         label: "Open picks",
-        note: `${open.length} picks whose games are not final, newest game date first. Pending is a status, not a grade; open picks stay out of the win rate.`,
+        note: `${open.length} picks that are not graded yet, newest game date first. Not graded yet is a status, not a grade; open picks stay out of the win rate.`,
         rows: open,
       },
       {
