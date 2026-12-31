@@ -108,31 +108,30 @@ const OUTCOMES = new Set<Outcome>(["win", "loss", "push", "void", "pending"]);
 
 /**
  * Analysts hub card. This object is the only place those three figures are set.
- * Set 2026-12-07 from bank_troof main faef8391 (PR #33), which closes through
- * 4 Dec 2026. data/calls/calls.json holds 516 calls across 155 analysts,
- * 58 banks, and 224 tickers. The live home prints 155, 58, and 224. It does
+ * Set 2026-12-31 from bank_troof PR #34 head bb844171 (merged), which closes through
+ * 30 Dec 2026. data/calls/calls.json holds 532 calls across 155 analysts,
+ * 58 banks, and 226 tickers. The live home prints 155, 58, and 226. It does
  * not print the call total or a board-wide GC Scale percent, so this card
  * stays a count.
  */
 const ANALYSTS_LIVE_BOARD = {
   analysts: 155,
   banks: 58,
-  calls: 516,
-  /** Ledger close. Checked 2026-12-07 against bank_troof main faef8391. */
-  asOf: "2026-12-04",
+  calls: 532,
+  /** Ledger close. Checked 2026-12-31 against bank_troof PR #34 head bb844171 (merged). */
+  asOf: "2026-12-30",
 } as const;
 
 /**
  * FinTwit hub card.
- * Checked 2026-11-30 against fintwittruth PR #32 head 76dbcf75
- * (cursor/grade-nov-23-week-82e2), not yet on main. Week of Nov 23 is graded
- * through the Friday early close. The home line is the open week of Nov 30:
- * Monday noon only, Cheddar Flow 44 and TraderJonesy 52, mean 48, shown as
- * 48% PROVISIONAL. Wednesday Dec 2 and Friday Dec 4 are not graded yet.
+ * Checked 2026-12-31 against fintwittruth PR #34 (merged as 2ca8d4eb)
+ * (live). The home line is the latest week with calls, week of Dec 21:
+ * Monday noon checkpoint, Adam Mancini on X scored 23, mean 23, shown as
+ * 23% WEAK. Friday Dec 25 was closed for Christmas.
  * The watchlist file has 14 X handles. Adam Mancini is the 15th X account.
  * Two Substack writers stay on the watchlist.
  */
-const FINTWIT_AS_OF = "2026-11-30";
+const FINTWIT_AS_OF = "2026-12-21";
 
 /** "Nov 30, 2026" from a YYYY-MM-DD date. */
 export function shortMonthDate(isoDate: string): string {
@@ -181,10 +180,9 @@ export function disclaimerUpdatedDate(): string {
   );
 }
 const FINTWIT_MONDAY_NOON_CALLS = [
-  { name: "Cheddar Flow", venue: "X", score: 44 },
-  { name: "TraderJonesy", venue: "X", score: 52 },
+  { name: "Adam Mancini", venue: "X", score: 23 },
 ] as ReadonlyArray<{ name: string; venue: string; score: number }>;
-const FINTWIT_CALLS_ON_THE_BOARD: number = 2;
+const FINTWIT_CALLS_ON_THE_BOARD: number = 1;
 const FINTWIT_X_ACCOUNTS = 15;
 const FINTWIT_SUBSTACK_WRITERS = 2;
 const FINTWIT_MONDAY_NOON_SCORES = FINTWIT_MONDAY_NOON_CALLS.map((call) => call.score);
@@ -236,16 +234,16 @@ const FINTWIT_LIVE_BOARD = {
 };
 
 /**
- * GCBot hub card, checked 2026-12-07 against charoofbot main 68c101c4 (PR #21).
- * lib/real-rules.test.ts locks 27,469 posts, 22 narratives, and a window of
- * Oct 4–Dec 6, 2026. Accounts stay 2,939. The card prints those integers
+ * GCBot hub card, checked 2026-12-31 against charoofbot PR #22 (merged as b22d464, live).
+ * lib/real-rules.test.ts locks 34,424 posts, 22 narratives, and a window of
+ * Oct 4–Dec 27, 2026. Accounts stay 2,939. The card prints those integers
  * without thousands separators, the same way the live board does.
  */
-/** Narrative window ends Dec 6, 2026. Checked 2026-12-07 against charoofbot main 68c101c4. */
-const GCBOT_AS_OF = "2026-12-06";
+/** Narrative window ends Dec 27, 2026. Checked 2026-12-31 against charoofbot PR #22 (merged as b22d464). */
+const GCBOT_AS_OF = "2026-12-27";
 
 const GCBOT_LIVE_BOARD = {
-  posts: 27469,
+  posts: 34424,
   narratives: 22,
   accounts: 2939,
   asOf: GCBOT_AS_OF,
@@ -648,7 +646,7 @@ function analystsBook(sector: Sector): SectorBook {
       kind: "count",
       value: String(ANALYSTS_LIVE_BOARD.analysts),
       card: `analysts\u00a0· ${ANALYSTS_LIVE_BOARD.banks}\u00a0banks\u00a0· ${ANALYSTS_LIVE_BOARD.calls}\u00a0calls`,
-      hint: `${ANALYSTS_LIVE_BOARD.analysts} analysts, ${ANALYSTS_LIVE_BOARD.banks} banks, and ${ANALYSTS_LIVE_BOARD.calls} calls on the live ledger, through 4 Dec 2026. Price grades stay on the live ledger, so this hub does not invent a hit rate.`,
+      hint: `${ANALYSTS_LIVE_BOARD.analysts} analysts, ${ANALYSTS_LIVE_BOARD.banks} banks, and ${ANALYSTS_LIVE_BOARD.calls} calls on the live ledger, through 30 Dec 2026. Price grades stay on the live ledger, so this hub does not invent a hit rate.`,
     },
     liveHref: ANALYSTS_URL,
     liveLabel: "Open the live Analysts ledger",
