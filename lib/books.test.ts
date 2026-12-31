@@ -213,7 +213,7 @@ describe("sector books", () => {
     assert.equal(analysts.hero.kind, "count");
     if (analysts.hero.kind === "count") {
       assert.equal(analysts.hero.value, "155");
-      assert.equal(analysts.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "analysts · 58 banks · 516 calls");
+      assert.equal(analysts.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "analysts · 58 banks · 532 calls");
       assert.doesNotMatch(`${analysts.hero.card} ${analysts.hero.hint}`, /seeded|demo/i);
     }
     assert.doesNotMatch(visibleText(analysts), BANNED);
@@ -229,16 +229,15 @@ describe("sector books", () => {
     assert.equal(displayFill(32.5), 33);
     assert.equal(gradeForFill(32.5).name, "WEAK");
     if (fintwit.hero.kind === "tube") {
-      assert.equal(fintwit.hero.fill, 48);
-      assert.equal(gradeForFill(fintwit.hero.fill).name, "PROVISIONAL");
+      assert.equal(fintwit.hero.fill, 23);
+      assert.equal(gradeForFill(fintwit.hero.fill).name, "WEAK");
       assert.equal(
         fintwit.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"),
-        "2 graded calls · week of Nov 30, 2026 · 17-account watchlist",
+        "1 graded call · week of Dec 21, 2026 · 17-account watchlist",
       );
-      assert.match(fintwit.hero.hint, /Week of Nov 30, 2026/);
-      assert.match(fintwit.hero.hint, /Cheddar Flow on X scored 44/);
-      assert.match(fintwit.hero.hint, /TraderJonesy on X scored 52/);
-      assert.match(fintwit.hero.hint, /shown as 48% PROVISIONAL/);
+      assert.match(fintwit.hero.hint, /Week of Dec 21, 2026/);
+      assert.match(fintwit.hero.hint, /Adam Mancini on X scored 23/);
+      assert.match(fintwit.hero.hint, /shown as 23% WEAK/);
       assert.match(fintwit.hero.hint, /15 X accounts plus two Substack writers/);
       assert.doesNotMatch(fintwit.hero.hint, /not graded yet/);
       assert.doesNotMatch(`${fintwit.hero.card} ${fintwit.hero.hint}`, /seeded|demo/i);
@@ -252,9 +251,9 @@ describe("sector books", () => {
     assert.equal(bot.sections[0]?.rows[0]?.title, "AI capex supercycle");
     assert.equal(bot.hero.kind, "count");
     if (bot.hero.kind === "count") {
-      assert.equal(bot.hero.value, "27469");
+      assert.equal(bot.hero.value, "34424");
       assert.equal(bot.hero.card.replace(/\u00a0/g, " ").replace(/\u2011/g, "-"), "posts · 22 narratives · 2939 accounts");
-      assert.match(bot.hero.hint, /window Oct 4–Dec 6, 2026/);
+      assert.match(bot.hero.hint, /window Oct 4–Dec 27, 2026/);
       assert.doesNotMatch(`${bot.hero.card} ${bot.hero.hint}`, /fixture|synthetic|seeded|demo/i);
     }
     assert.equal(bot.liveLabel, "Open the live GCBot board");
@@ -290,9 +289,9 @@ describe("sector books", () => {
       "2026-11-29",
     );
     assert.equal(latestVerifiedGameDate(), "2026-12-30");
-    assert.equal(analystsAsOf(), "2026-12-04");
-    assert.equal(gcbotAsOf(), "2026-12-06");
-    assert.equal(fintwitWeekLabel(), "Nov 30, 2026");
+    assert.equal(analystsAsOf(), "2026-12-30");
+    assert.equal(gcbotAsOf(), "2026-12-27");
+    assert.equal(fintwitWeekLabel(), "Dec 21, 2026");
     assert.equal(disclaimerUpdatedDate(), "2026-12-30");
     assert.equal(shortMonthDate("2026-11-30"), "Nov 30, 2026");
     assert.equal(shortMonthDate("2026-10-20"), "Oct 20, 2026");
