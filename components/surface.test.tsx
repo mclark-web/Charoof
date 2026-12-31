@@ -368,7 +368,7 @@ describe("hub sports ledger", () => {
     assert.match(html, /<summary>How this is graded<\/summary>/);
     assert.match(html, /<summary>Still building a record<\/summary>/);
     assert.match(html, /WIN, LOSS, PUSH, VOID, or Not graded yet/);
-    assert.match(html, /result-pill pending">Not graded yet</);
+    assert.doesNotMatch(html, /result-pill pending">Not graded yet</);
     assert.doesNotMatch(html, /result-pill pending">Pending</);
     assert.doesNotMatch(html, /Not final/);
     assert.match(html, /Show \d+ more/);
